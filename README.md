@@ -31,6 +31,7 @@ the reader's light or dark mode.
 | `--theme dark\|light\|both` | Card colours. `both` follows the reader's GitHub theme. |
 | `--columns 2\|3\|4` | Badges per row. |
 | `--milestones` | Adds a row with your profile milestones (Year One, streaks and so on). |
+| `--name "Your Name"` | The name on the card, if you want something other than your Base44 display name. |
 | `--no-dates` | Hides the "Earned" month under each badge. |
 | `--out DIR` | Where to write the files. |
 

@@ -105,6 +105,7 @@ def main():
     ap.add_argument("--theme", choices=["dark", "light", "both"], help="card colours (asked if omitted)")
     ap.add_argument("--columns", type=int, choices=[2, 3, 4], help="badges per row (asked if omitted)")
     ap.add_argument("--milestones", action="store_true", help="add a row of profile milestones (Year One, streaks...)")
+    ap.add_argument("--name", help="name shown on the card (default: your Base44 display name)")
     ap.add_argument("--no-dates", action="store_true", help="hide the 'Earned <month>' line")
     ap.add_argument("--out", default=".", help="output folder")
     a = ap.parse_args()
@@ -116,8 +117,8 @@ def main():
     files = {}
     for th in (["dark", "light"] if theme == "both" else [theme]):
         fn = f"base44-badges-{th}.svg" if theme == "both" else "base44-badges.svg"
-        open(os.path.join(a.out, fn), "w").write(card(p, th, cols, not a.no_dates, milestones=a.milestones)); files[th] = fn
-    url = f"https://app.base44.com/@{slug}"; alt = f"Base44 badges earned by {p.get('display_name') or slug}"
+        open(os.path.join(a.out, fn), "w").write(card(p, th, cols, not a.no_dates, title=a.name, milestones=a.milestones)); files[th] = fn
+    url = f"https://app.base44.com/@{slug}"; alt = f"Base44 badges earned by {a.name or p.get('display_name') or slug}"
     if theme == "both":
         img = (f'<a href="{url}"><picture><source media="(prefers-color-scheme: dark)" srcset="{files["dark"]}">'
                f'<source media="(prefers-color-scheme: light)" srcset="{files["light"]}"><img src="{files["dark"]}" alt="{alt}" width="720"></picture></a>')
